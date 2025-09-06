@@ -1,0 +1,1 @@
+Visual-inertial odometry using splines on SE(3) and on the flat output space of quadrotors.

@@ -1,0 +1,65 @@
+# feature parameters
+num_features_per_wall: 500
+wall_height: 3
+wall_width: 4
+
+# IMU trajectory parameters
+trajectory_radius: 1.0
+trajectory_period: 30.0
+height_offset: 0.0
+height_amplitude: 0.25
+height_period: 7.5
+roll_amplitude: 0.5
+roll_period: 6.0
+pitch_amplitude: 0.5
+pitch_period: 6.0
+
+# IMU parameters
+imu_frequency: 100
+gyro_stdev: 0.001
+accel_stdev: 0.005
+gyro_walk_stdev: 0.005
+accel_walk_stdev: 0.005
+g: 9.805
+
+# camera parameters
+camera_frequency: 30
+feature_stdev: 0.5
+fx: 640
+fy: 640
+cx: 320
+cy: 240
+image_width: 640
+image_height: 480
+keyframe_frequency: 10 # declare new keyframe every kth image
+
+# camera-IMU extrinsics
+T_bc: [1.0, 0.0, 0.0, 0.1,
+       0.0, 1.0, 0.0, 0.0,
+       0.0, 0.0, 1.0, 0.0,
+       0.0, 0.0, 0.0, 1.0]
+imu_cam_time_offset: 0.01
+
+# initial biases
+gyro_bias_init: [0.0, 0.0, 0.0]
+accel_bias_init: [0.0, 0.0, 0.0]
+
+# sim parameters
+sim_end_time: 1.5 #1.5
+sim_period: 0.001
+
+# estimator parameters
+num_keyframes_in_window: 10
+minimum_keyframes_for_feature_inclusion: 5 # how many keyframes a feature must
+                                           # be viewed in before estimating
+spline_k: 4
+spline_dt: 0.2
+use_bias_splines: false
+bias_spline_k: 4
+bias_spline_dt: 1.0
+bias_spline_sample_period: 1.0
+
+# logging parameters
+spline_sample_period: 0.01
+log_results: true
+log_directory: "../data/sim/"
